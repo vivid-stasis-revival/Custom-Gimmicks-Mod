@@ -13,7 +13,7 @@ function parseLayer(raw){
     var stage=(array_length(args)>=3) ? string_lower(args[2]) : "";
     var d;
     if (stage=="mask"||stage=="bg"){
-        // 799~702：在粒子(701)和曲绘(700/490)之前绘制，被曲绘正片叠底蒙版
+        // 799~702：位于背景区，mask 层会并入曲绘源图后再统一正片叠底
         d=799-clamp(priority,0,97);
     }
     else{
@@ -26,6 +26,7 @@ function parseLayer(raw){
         caller:caller
     }
     var obj=instance_create_depth(0,0,d,o_csm_sprite_drawer,objEx);
+    obj.maskStage = (stage=="mask"||stage=="bg");
     struct_set(existsDrawers, name, obj);
 }
 
@@ -132,4 +133,28 @@ while (!file_text_eof(fp)){
 file_text_close(fp);
 with (o_csm_sprite_drawer){
     init();
+}
+
+var _maskIDs=[];
+var _maskDepths=[];
+with (o_csm_sprite_drawer){
+    if (maskStage){
+        array_push(_maskIDs,id);
+        array_push(_maskDepths,depth);
+    }
+}
+for (var i=1;i<array_length(_maskIDs);i++){
+    var _id=_maskIDs[i];
+    var _dep=_maskDepths[i];
+    var j=i-1;
+    while (j>=0 && _maskDepths[j]<_dep){
+        _maskIDs[j+1]=_maskIDs[j];
+        _maskDepths[j+1]=_maskDepths[j];
+        j--;
+    }
+    _maskIDs[j+1]=_id;
+    _maskDepths[j+1]=_dep;
+}
+if (instance_exists(o_csm_jacket)){
+    with (o_csm_jacket) maskDrawers=_maskIDs;
 }
