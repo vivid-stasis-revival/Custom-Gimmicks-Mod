@@ -154,3 +154,7 @@
 - mpf函数get_game_var_instance的ins_id参数改为必须项
 - mpf现在支持struct处理（暂时没有相关运算符）
 - 取消了mpf函数array_push的返回值
+
+### v1.15
+- 新增2.0.0 ui相关gmk
+- 添加了蜜蜂(划掉)
