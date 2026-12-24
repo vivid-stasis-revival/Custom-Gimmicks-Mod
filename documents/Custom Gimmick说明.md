@@ -171,7 +171,7 @@
 |  subtract  |  减法混合                    |
 |   custom   |  自定义混合因子，必须额外填写src和dst |
 
-```add```、```multiply```、```screen```及```custom```只改变颜色混合，alpha 保持普通透明度混合；```max```、```min```、```subtract```使用 GameMaker 的预设混合模式。混合模式只在绘制该图层时生效，绘制结束后会恢复原状态，不影响其它图层或 UI。
+```add```、```multiply```、```screen```及```custom```会同时把同一组混合因子应用到颜色和 alpha；```max```、```min```、```subtract```使用 GameMaker 的预设混合模式。混合模式只在绘制该图层时生效，绘制结束后会恢复原状态，不影响其它图层或 UI。
 
 ```custom```的```src```和```dst```填混合因子名，不带或带上```bm_```前缀都可以，可用因子名有```zero```、```one```、```src_color```、```inv_src_color```、```src_alpha```、```inv_src_alpha```、```dest_alpha```、```inv_dest_alpha```、```dest_color```、```inv_dest_color```、```src_alpha_sat```。例如```glow,120,,custom,src_alpha,one```。不认识的混合模式、或```custom```缺少/写错因子时按```normal```处理。
 

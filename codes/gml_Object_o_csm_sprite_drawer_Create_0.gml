@@ -112,7 +112,7 @@ function drawSelf(){
     if (_customBlend) {
         gpu_push_state();
         if (blendType == 1) {
-            gpu_set_blendmode_ext_sepalpha(blendSrc, blendDst, bm_src_alpha, bm_inv_src_alpha);
+            gpu_set_blendmode_ext(blendSrc, blendDst);
         }
         else if (blendType == 2) {
             gpu_set_blendmode(blendPreset);
