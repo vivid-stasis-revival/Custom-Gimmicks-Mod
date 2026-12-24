@@ -9,9 +9,18 @@ function parseLayer(raw){
     var args=[];
     args=string_split(raw, ",");
     var name=args[0];
-    var d=-real(args[1]);
-    if (abs(d)>=15999){
-        d=sign(d)*15999;
+    var priority=real(args[1]);
+    var stage=(array_length(args)>=3) ? string_lower(args[2]) : "";
+    var d;
+    if (stage=="mask"||stage=="bg"){
+        // 799~702：在粒子(701)和曲绘(700/490)之前绘制，被曲绘正片叠底蒙版
+        d=799-clamp(priority,0,97);
+    }
+    else{
+        d=-priority;
+        if (abs(d)>=15999){
+            d=sign(d)*15999;
+        }
     }
     var objEx={
         caller:caller
