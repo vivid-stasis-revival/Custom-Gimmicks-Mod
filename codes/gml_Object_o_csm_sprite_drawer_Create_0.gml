@@ -1,5 +1,9 @@
 images=[];
 maskStage=false;
+blendType=0;
+blendSrc=bm_src_alpha;
+blendDst=bm_inv_src_alpha;
+blendPreset=bm_normal;
 TEMPLATE_VALUE_GMK=[
     ["imgx_{0}",160],
     ["imgy_{0}",90],
@@ -103,6 +107,17 @@ function drawSelf(){
     //   6 imgscaleytime  7 imgskewx  8 imgskewy  9 imgcolrgb  10 imgxtime  11 imgalp
     var _n = array_length(images);
     var _drew = false;
+    var _customBlend = (blendType != 0);
+
+    if (_customBlend) {
+        gpu_push_state();
+        if (blendType == 1) {
+            gpu_set_blendmode_ext_sepalpha(blendSrc, blendDst, bm_src_alpha, bm_inv_src_alpha);
+        }
+        else if (blendType == 2) {
+            gpu_set_blendmode(blendPreset);
+        }
+    }
 
     for (var i = 0; i < _n; i++) {
         var spr = images[i];
@@ -179,5 +194,8 @@ function drawSelf(){
     // 复位放在循环外：每张图都会重设世界矩阵，中间不需要还原
     if (_drew) {
         matrix_set(matrix_world, mtxIdentity);
+    }
+    if (_customBlend) {
+        gpu_pop_state();
     }
 }
