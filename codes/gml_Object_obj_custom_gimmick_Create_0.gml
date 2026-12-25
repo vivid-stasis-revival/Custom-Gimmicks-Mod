@@ -508,6 +508,8 @@ function InitMisc(){
     addExtraMod("sg_endblip_destroy",0 ,function(){
         instance_destroy(o_sg_endblip);
     });
+    addExtraMod("df_countdown");
+    cc.mod_df_countdown=0;
     cc.mod_static=0;
     cc.mod_cover1 = 0;
     cc.mod_cover2 = 0;
