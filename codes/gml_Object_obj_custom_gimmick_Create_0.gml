@@ -175,6 +175,27 @@ function InitNonBaseFX(){
     }
 }
 
+function InitCrt(){
+    if (!cc.ENABLE_NON_BASE_FX)
+        exit;
+    addExtraMod("fx_crt");
+    addExtraMod("fx_crt_tube");
+    addExtraMod("fx_crt_scanline");
+    addExtraMod("fx_crt_noise");
+    addExtraMod("fx_crt_chromatic");
+    addExtraMod("fx_crt_distortion");
+    addExtraMod("fx_crt_bleeding");
+    cc.mod_fx_crt = 0;
+    cc.mod_fx_crt_tube = 0.2;
+    cc.mod_fx_crt_scanline = 0.75;
+    cc.mod_fx_crt_noise = 0;
+    cc.mod_fx_crt_chromatic = 0.1;
+    cc.mod_fx_crt_distortion = 0.07;
+    cc.mod_fx_crt_bleeding = 0.1;
+    if (!instance_exists(o_csm_crt_renderer))
+        instance_create_depth(0, 0, -2999, o_csm_crt_renderer);
+}
+
 function InitDFGridAndLine(){
     if (!cc.ENABLE_DF_GRID_AND_SIDELINE)
         exit;
@@ -559,6 +580,7 @@ InitCSMJacket()
 InitText();
 InitDistortBG();
 InitNonBaseFX();
+InitCrt();
 InitSides()
 InitLrExtras();
 InitDFGridAndLine();
