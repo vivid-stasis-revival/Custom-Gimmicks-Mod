@@ -527,6 +527,30 @@ function InitMisc(){
     instance_create_depth(0,0,-400,o_csm_screen_cover_handler)
 }
 
+function MoveGlobalFXAboveProxy(){
+    var _fxLayers = [
+        "FX_film", "FX_chroma", "FX_contrast",
+        "FX_red", "FX_twirl", "FX_posterize", "FX_edge",
+        "FX_hue", "FX_underwater", "FX_glow", "tintLayer"
+    ];
+    var _maxDepth = -16000;
+    var _found = false;
+    for (var i = 0; i < array_length(_fxLayers); i++)
+    {
+        if (!layer_exists(_fxLayers[i])) continue;
+        var _d = layer_get_depth(_fxLayers[i]);
+        if (!_found || _d > _maxDepth) _maxDepth = _d;
+        _found = true;
+    }
+    if (!_found) return;
+    var _offset = -3100 - _maxDepth;
+    for (var i = 0; i < array_length(_fxLayers); i++)
+    {
+        if (!layer_exists(_fxLayers[i])) continue;
+        layer_depth(_fxLayers[i], layer_get_depth(_fxLayers[i]) + _offset);
+    }
+}
+
 InitStarParticle();
 InitSkinChange()
 InitCSMJacket()
@@ -541,6 +565,9 @@ InitCustomShader();
 InitMisc();
 InitImage();
 
+if (!instance_exists(o_csm_proxy_compositor))
+    instance_create_depth(0, 0, -3000, o_csm_proxy_compositor, { caller: id });
+
 
 
 for (var i = 0; i < proxyCount; i++)
@@ -554,13 +581,8 @@ sidespawner = 0;
 
 //special
 shouldPixelate = true;
+fxPostProxyMoved = false;
 main_shader = function(){
-    
-    if (aftsprite != undefined && sprite_exists(aftsprite))
-    {
-        sprite_delete(aftsprite);
-        aftsprite = undefined;
-    }
     //ANGELSTAR
     shader_set(shader_custom_main);
     shader_set_uniform_f(uTime, cc.currentms / 1000);
