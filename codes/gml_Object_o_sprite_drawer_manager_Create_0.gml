@@ -8,6 +8,7 @@ ENUM_BLENDMODES={
     "normal":{type:0},
     "add":{type:1,src:bm_src_alpha,dst:bm_one},
     "multiply":{type:1,src:bm_dest_color,dst:bm_zero},
+    "inv":{type:1,src:bm_inv_dest_color,dst:bm_zero},
     "screen":{type:1,src:bm_inv_dest_color,dst:bm_one},
     "max":{type:2,preset:bm_max},
     "min":{type:2,preset:bm_min},
