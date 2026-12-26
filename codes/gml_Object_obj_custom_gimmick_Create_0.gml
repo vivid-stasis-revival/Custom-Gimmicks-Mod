@@ -185,6 +185,8 @@ function InitCrt(){
     addExtraMod("fx_crt_chromatic");
     addExtraMod("fx_crt_distortion");
     addExtraMod("fx_crt_bleeding");
+    addExtraMod("fx_crt_sharpness");
+    addExtraMod("fx_crt_dirt");
     cc.mod_fx_crt = 0;
     cc.mod_fx_crt_tube = 0.2;
     cc.mod_fx_crt_scanline = 0.75;
@@ -192,6 +194,8 @@ function InitCrt(){
     cc.mod_fx_crt_chromatic = 0.1;
     cc.mod_fx_crt_distortion = 0.07;
     cc.mod_fx_crt_bleeding = 0.1;
+    cc.mod_fx_crt_sharpness = 0;
+    cc.mod_fx_crt_dirt = 0;
     if (!instance_exists(o_csm_crt_renderer))
         instance_create_depth(0, 0, -2999, o_csm_crt_renderer);
 }

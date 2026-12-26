@@ -98,7 +98,7 @@ finishCapture = function() {
     texture_set_stage(smpStatic, texStatic);
     shader_set_uniform_f(uStaticMag, 0.025 * 0.025);
     texture_set_stage(smpDirt, texDirt);
-    shader_set_uniform_f(uDirtMag, 0);
+    shader_set_uniform_f(uDirtMag, cc.mod_fx_crt_dirt * cc.mod_fx_crt_dirt);
     draw_surface(_cur, 0, 0);
     shader_reset();
     surface_reset_target();
@@ -142,7 +142,7 @@ finishCapture = function() {
     shader_set_uniform_f(uTvBrightness, 0.1);
     shader_set_uniform_f(uTvContrast, (1.016 * (0.1 + 1)) / (1.016 * (1.016 - 0.1)));
     shader_set_uniform_f(uTvSaturation, -((0.5 * 2) - 1));
-    shader_set_uniform_f(uTvSharpness, 0);
+    shader_set_uniform_f(uTvSharpness, cc.mod_fx_crt_sharpness);
     draw_surface(_cur, 0, 0);
     shader_reset();
     surface_reset_target();
