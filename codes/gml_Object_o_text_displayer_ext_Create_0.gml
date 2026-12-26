@@ -91,7 +91,7 @@ function textObj(tid) constructor{
         while(!file_text_eof(fp)){
             lineNum++;
             var line=file_text_readln(fp);
-            var args=string_split(line, ",", true);
+            var args=string_split(line, ",");
             if (array_length(args)<2)
                 continue;
             try
@@ -176,8 +176,12 @@ function textObj(tid) constructor{
 }
 
 var pathPrefix=string("{0}_text_", global.df_load);
-var prefixLength=string_length(pathPrefix);
 var filePath=file_find_first(cc.chartPath+pathPrefix+"*.txt", 16);
+if (filePath == ""){
+    pathPrefix=string("{0}_text_", "GLOBAL");
+    filePath=file_find_first(cc.chartPath+pathPrefix+"*.txt", 16);
+}
+var prefixLength=string_length(pathPrefix);
 while(filePath != "")
 {
     var tID=string_copy(filePath, prefixLength+1, string_length(filePath)-prefixLength-4);
