@@ -3,7 +3,6 @@ crtHeight = 180;
 srcSurface = -1;
 bufSurface0 = -1;
 bufSurface1 = -1;
-oldTexFilter = true;
 
 texNoise = sprite_get_texture(sprNoise1, 0);
 texStatic = sprite_get_texture(sprStatic1, 0);
@@ -60,8 +59,6 @@ ensureSurfaces = function() {
 
 beginCapture = function() {
     if (!ensureSurfaces()) return false;
-    oldTexFilter = gpu_get_tex_filter();
-    gpu_set_tex_filter(true);
     draw_set_alpha(1);
     draw_set_color(c_white);
     surface_set_target(srcSurface);
@@ -73,11 +70,10 @@ finishCapture = function() {
     surface_reset_target();
 
     if (!surface_exists(srcSurface) || !surface_exists(bufSurface0) || !surface_exists(bufSurface1))
-    {
-        gpu_set_tex_filter(oldTexFilter);
         return;
-    }
 
+    var _oldTexFilter = gpu_get_tex_filter();
+    gpu_set_tex_filter(true);
     var _w = crtWidth;
     var _h = crtHeight;
     var _aspect = 225 / _h;
@@ -196,8 +192,8 @@ finishCapture = function() {
         _dst = _tmp;
     }
 
+    gpu_set_tex_filter(_oldTexFilter);
     draw_set_alpha(1);
     draw_set_color(c_white);
     draw_surface_stretched(_cur, 0, 0, crtWidth, crtHeight);
-    gpu_set_tex_filter(oldTexFilter);
 };
