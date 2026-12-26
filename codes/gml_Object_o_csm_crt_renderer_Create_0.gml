@@ -219,5 +219,5 @@ finishCapture = function() {
     gpu_set_tex_filter(_oldTexFilter);
     draw_set_alpha(1);
     draw_set_color(c_white);
-    draw_surface_stretched(_cur, 0, 0, crtWidth, crtHeight);
+    draw_surface_stretched(_cur, 0, 0, 320, 180);
 };
