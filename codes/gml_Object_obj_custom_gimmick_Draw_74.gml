@@ -18,13 +18,23 @@ if (main_shader != -1)
         surface_reset_target();
         var _texFilter = gpu_get_tex_filter();
         gpu_set_tex_filter(false);
-        draw_surface_stretched(pixelated_shader_surface, 0, 0, 320, 180);
+        if (_crtCaptured)
+            draw_surface_stretched(pixelated_shader_surface, 0, 0, _crt.crtWidth, _crt.crtHeight);
+        else
+            draw_surface_stretched(pixelated_shader_surface, 0, 0, 320, 180);
         gpu_set_tex_filter(_texFilter);
     }
     else
     {
+        var _drawW = 320;
+        var _drawH = 180;
+        if (_crtCaptured)
+        {
+            _drawW = _crt.crtWidth;
+            _drawH = _crt.crtHeight;
+        }
         main_shader();
-        draw_surface_stretched(application_surface, 0, 0, 320, 180);
+        draw_surface_stretched(application_surface, 0, 0, _drawW, _drawH);
         shader_reset();
     }
     if (_crtCaptured)

@@ -2,7 +2,6 @@ crtWidth = 320;
 crtHeight = 180;
 srcSurface = -1;
 bufSurface0 = -1;
-bufSurface1 = -1;
 
 texNoise = sprite_get_texture(sprNoise1, 0);
 texStatic = sprite_get_texture(sprStatic1, 0);
@@ -51,10 +50,35 @@ uTubeMag = shader_get_uniform(sh_OLDTVFilter_Tube, "f_magnetudeTube");
 compKernel = [1, -2, 1];
 
 ensureSurfaces = function() {
+    var _scale = max(1, min(window_get_width() / 320, window_get_height() / 180));
+    var _w = max(1, floor(320 * _scale));
+    var _h = max(1, floor(180 * _scale));
+    if (_w != crtWidth || _h != crtHeight)
+    {
+        crtWidth = _w;
+        crtHeight = _h;
+        if (surface_exists(srcSurface))
+        {
+            surface_resize(srcSurface, crtWidth, crtHeight);
+            if (surface_get_width(srcSurface) != crtWidth || surface_get_height(srcSurface) != crtHeight)
+            {
+                if (surface_exists(srcSurface)) surface_free(srcSurface);
+                srcSurface = -1;
+            }
+        }
+        if (surface_exists(bufSurface0))
+        {
+            surface_resize(bufSurface0, crtWidth, crtHeight);
+            if (surface_get_width(bufSurface0) != crtWidth || surface_get_height(bufSurface0) != crtHeight)
+            {
+                if (surface_exists(bufSurface0)) surface_free(bufSurface0);
+                bufSurface0 = -1;
+            }
+        }
+    }
     if (!surface_exists(srcSurface)) srcSurface = surface_create(crtWidth, crtHeight);
     if (!surface_exists(bufSurface0)) bufSurface0 = surface_create(crtWidth, crtHeight);
-    if (!surface_exists(bufSurface1)) bufSurface1 = surface_create(crtWidth, crtHeight);
-    return surface_exists(srcSurface) && surface_exists(bufSurface0) && surface_exists(bufSurface1);
+    return surface_exists(srcSurface) && surface_exists(bufSurface0);
 };
 
 beginCapture = function() {
@@ -69,7 +93,7 @@ beginCapture = function() {
 finishCapture = function() {
     surface_reset_target();
 
-    if (!surface_exists(srcSurface) || !surface_exists(bufSurface0) || !surface_exists(bufSurface1))
+    if (!surface_exists(srcSurface) || !surface_exists(bufSurface0))
         return;
 
     var _oldTexFilter = gpu_get_tex_filter();
