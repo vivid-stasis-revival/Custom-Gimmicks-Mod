@@ -359,6 +359,7 @@ function InitCustomShader(){
     uHNoise=shader_get_uniform(shader_custom_main, "uHnoise");
     uGlitchAmp=shader_get_uniform(shader_custom_main, "glitchAmp");
     uSTime=shader_get_uniform(shader_custom_main, "stime");
+    uFxInv=shader_get_uniform(shader_custom_main, "fx_inv");
     for (var i=1; i<=4; i++)
         variable_instance_set(cc,string("uTwist{0}",i),shader_get_uniform(shader_custom_main, string("twist{i}",i)));
     uNoiseSampler = shader_get_sampler_index(shader_supernova_main, "samplerRandom");
@@ -376,6 +377,7 @@ function InitCustomShader(){
     addExtraMod("barrelaby")
     addExtraMod("fish");
     addExtraMod("bloom");
+    addExtraMod("fx_inv");
     addExtraMod("glitchamp");
     addExtraMod("glitchoffset");
     addExtraMod("uhnoise");
@@ -401,6 +403,7 @@ function InitCustomShader(){
     cc.mod_barrelabx=0;
     cc.mod_barrelaby=0;
     cc.mod_bloom = 0;
+    cc.mod_fx_inv = 0;
     cc.mod_uhnoise = 0;
     cc.mod_glitchamp = 0;
     cc.mod_glitchoffset = 0;
@@ -617,6 +620,7 @@ main_shader = function(){
     shader_set_uniform_f(uFishAmp, cc.mod_fish);
     shader_set_uniform_f(uVigAmp, cc.mod_vig);
     shader_set_uniform_f(bloom, cc.mod_bloom);
+    shader_set_uniform_f(uFxInv, cc.mod_fx_inv);
     shader_set_uniform_f(uAbX, cc.mod_abx);
     shader_set_uniform_f(uAbY, cc.mod_aby);
     shader_set_uniform_f(uAbberationX, cc.mod_barrelabx);
