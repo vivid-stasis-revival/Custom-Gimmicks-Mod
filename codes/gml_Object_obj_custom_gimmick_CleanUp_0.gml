@@ -1,3 +1,3 @@
 event_inherited();
-if (surface_exists(pixelated_shader_surface))
+if (variable_instance_exists(id, "pixelated_shader_surface") && surface_exists(pixelated_shader_surface))
     surface_free(pixelated_shader_surface);
