@@ -156,5 +156,10 @@
 - 取消了mpf函数array_push的返回值
 
 ### v1.15
+- 修复了FX会受proxy影响的bug
+- 添加反色shader：fx_inv
+- 新增fx_crt相关的效果
+- 支持把图层放在曲绘层渲染，以及修改图层的颜色叠加模式
+- 修复了posx/posy不循环的bug
 - 新增2.0.0 ui相关gmk
 - 添加了蜜蜂(划掉)
