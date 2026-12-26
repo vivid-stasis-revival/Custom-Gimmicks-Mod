@@ -385,6 +385,15 @@ function InitCustomShader(){
     addExtraMod("glitchamp");
     addExtraMod("glitchoffset");
     addExtraMod("uhnoise");
+    addExtraMod("sina");
+    addExtraMod("sinp");
+    addExtraMod("sino");
+    addExtraMod("cosa");
+    addExtraMod("cosp");
+    addExtraMod("coso");
+    addExtraMod("tana");
+    addExtraMod("tanp");
+    addExtraMod("tano");
     addExtraMod("posx");
     addExtraMod("posy");
     for (var i = 1; i <= 4; i++)
