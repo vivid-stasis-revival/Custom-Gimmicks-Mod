@@ -238,11 +238,11 @@ void main() {
     vec2 resolution = vec2(320.0, 180.0);
 
     uv = distortWarp(uv);
-    uv += move;
     uv = fishEyeWarp(uv);
 
     vec2 res = resolution;
     uv = clamp(uv, 1.0 / res, (res - 1.0) / res);
+    uv = fract(uv + move);
 
     vec3 tex = barrelBlend(uv);
     vec3 coli = colorGrade(tex, uv, resolution);
