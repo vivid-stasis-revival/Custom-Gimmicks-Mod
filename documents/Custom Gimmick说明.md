@@ -36,6 +36,7 @@
 |    NEW_PRTRX_CALCULATION    |                是否使用prtr*的新算法                 |  false   |
 |      ENABLE_DEBUG_INFO      |       是否在屏幕上绘制调试信息(于1.11暂时废弃)       |  false   |
 |         JACKET_GLOW         |              是否沿用前面版本的背景发光              |  false   |
+| PIXELIZED_CUSTOM_SHADER     |         自定义shader是否按房间分辨率像素化采样         |  false   |
 
 <br>
 

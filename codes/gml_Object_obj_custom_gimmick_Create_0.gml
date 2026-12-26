@@ -609,6 +609,7 @@ sidespawner = 0;
 //special
 shouldPixelate = true;
 fxPostProxyMoved = false;
+pixelated_shader_surface = -1;
 main_shader = function(){
     //ANGELSTAR
     shader_set(shader_custom_main);
