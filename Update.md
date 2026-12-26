@@ -162,4 +162,7 @@
 - 支持把图层放在曲绘层渲染，以及修改图层的颜色叠加模式
 - 修复了posx/posy不循环的bug
 - 新增2.0.0 ui相关gmk
+- 字幕现在支持GLOBAL了
+- 修复了字幕行省略文字时跳过的bug
+- 新增配置项PIXELIZED_CUSTOM_SHADER；开启后所有shader（包含barrel，fish等）都会按照320x180的分辨率去渲染
 - 添加了蜜蜂(划掉)
