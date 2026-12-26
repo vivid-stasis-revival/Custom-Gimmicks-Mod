@@ -55,6 +55,7 @@ uniform float abX;
 uniform float abY;
 uniform float time;
 uniform float bloom;
+uniform float fx_inv;
 
 //these from supanova
 uniform sampler2D samplerRandom;
@@ -281,4 +282,5 @@ void main() {
     vec4 sum = bloomSamples(v_vTexcoord);
     vec4 abApd = chromaticAberration(abX, abY, uv);
     gl_FragColor = (sum * bloom * .7) + vec4(coli, 1.0) + abApd;
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0) - gl_FragColor.rgb, fx_inv);
 }
